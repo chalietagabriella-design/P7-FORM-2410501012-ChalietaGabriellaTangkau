@@ -1,20 +1,34 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import LoginScreen from './src/screens/LoginScreen';
+import RegisterScreen from './src/screens/RegisterScreen';
+import HomeScreen from './src/screens/HomeScreen';
 
 export default function App() {
+  const [screen, setScreen] = useState('login');
+  const [profileImage, setProfileImage] = useState(null);
+
+  if (screen === 'home') {
+    return (
+      <HomeScreen
+        profileImage={profileImage}
+        onLogout={() => setScreen('login')}
+      />
+    );
+  }
+
+  if (screen === 'register') {
+    return (
+      <RegisterScreen
+        goToLogin={() => setScreen('login')}
+        setProfileImage={setProfileImage}
+      />
+    );
+  }
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <LoginScreen
+      goToRegister={() => setScreen('register')}
+      onLogin={() => setScreen('home')}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
